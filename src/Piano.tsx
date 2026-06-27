@@ -85,8 +85,7 @@ export default function Piano() {
     heldNotesRef.current.clear();
   }, [presetIndex]);
 
-  const attack = useCallback(async (note: string) => {
-    await Tone.start();
+  const attack = useCallback((note: string) => {
     synthRef.current?.triggerAttack(note, Tone.now());
     setActiveNotes((prev) => new Set([...prev, note]));
   }, []);
@@ -137,7 +136,7 @@ export default function Piano() {
       const note = noteForKey(key);
       if (!note) return;
       heldNotesRef.current.add(key);
-      void attack(note);
+      attack(note);
     }
 
     function onKeyUp(e: KeyboardEvent) {
@@ -258,7 +257,7 @@ export default function Piano() {
             return (
               <div
                 key={key.note}
-                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); void attack(key.note); }}
+                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); attack(key.note); }}
                 onPointerUp={() => release(key.note)}
                 onPointerCancel={() => release(key.note)}
                 style={{
@@ -296,7 +295,7 @@ export default function Piano() {
             return (
               <div
                 key={key.note}
-                onPointerDown={(e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); void attack(key.note); }}
+                onPointerDown={(e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); attack(key.note); }}
                 onPointerUp={(e) => { e.stopPropagation(); release(key.note); }}
                 onPointerCancel={() => release(key.note)}
                 style={{

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import * as Tone from "tone";
 import { PAD_DEFS, PAD_KEYS, createDrumTriggers, type DrumTriggers, type PadKey } from "./drums.ts";
 
 export default function BeatPads() {
@@ -13,8 +12,7 @@ export default function BeatPads() {
     };
   }, []);
 
-  async function fire(key: string) {
-    await Tone.start();
+  function fire(key: string) {
     triggersRef.current?.trigger(key as PadKey);
     setActivePads((prev) => new Set([...prev, key]));
     setTimeout(() => {
@@ -30,7 +28,7 @@ export default function BeatPads() {
     function onKeyDown(e: KeyboardEvent) {
       if (e.repeat || e.metaKey || e.ctrlKey) return;
       const key = e.key.toLowerCase();
-      if (PAD_KEYS.has(key)) void fire(key);
+      if (PAD_KEYS.has(key)) fire(key);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);

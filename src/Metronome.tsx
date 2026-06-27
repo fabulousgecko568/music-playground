@@ -66,8 +66,7 @@ export default function Metronome() {
     loopRef.current.start(0);
   }
 
-  async function start() {
-    await Tone.start();
+  function start() {
     Tone.getTransport().stop();
     Tone.getTransport().position = 0;
     rebuildLoop(timeNum, timeDen);
@@ -102,7 +101,7 @@ export default function Metronome() {
       {/* Controls row */}
       <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 12 }}>
         <button
-          onClick={playing ? stop : () => void start()}
+          onClick={playing ? stop : start}
           style={{
             padding: "8px 18px",
             fontWeight: 700,
